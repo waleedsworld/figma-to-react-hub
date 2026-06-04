@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
+import { useAbTest } from "@/hooks/use-ab-test";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -198,6 +199,13 @@ export default function ClientLogin() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
+  // Landing-page headline experiment: measure which value proposition drives
+  // more sign-ups. Assignment is deterministic per visitor via the harness.
+  const heroExperiment = useAbTest({
+    id: "hero-headline",
+    variants: [{ id: "control" }, { id: "outcome" }],
+  });
+
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
     navigate("/dashboard");
@@ -205,6 +213,7 @@ export default function ClientLogin() {
 
   const handleSignup = (e: React.FormEvent) => {
     e.preventDefault();
+    heroExperiment.convert("signup");
     navigate("/dashboard");
   };
 
@@ -253,17 +262,30 @@ export default function ClientLogin() {
                 <span className="text-sm text-primary font-medium">New · AI-powered social scheduling</span>
               </div>
 
-              {/* Headline */}
-              <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-[1.1] tracking-tight mb-6">
-                Automate your social media with{" "}
-                <span className="text-gradient">AI-driven content</span>
-              </h1>
-
-              {/* Subheadline */}
-              <p className="text-lg text-gray-400 leading-relaxed mb-10 max-w-xl">
-                Generate, schedule, and publish high-converting posts for every client 
-                — from one smart dashboard.
-              </p>
+              {/* Headline (A/B tested via the `hero-headline` experiment) */}
+              {heroExperiment.variant === "outcome" ? (
+                <>
+                  <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-[1.1] tracking-tight mb-6">
+                    Grow every client with{" "}
+                    <span className="text-gradient">less effort</span>
+                  </h1>
+                  <p className="text-lg text-gray-400 leading-relaxed mb-10 max-w-xl">
+                    Let AI write, schedule, and publish high-converting posts so you
+                    can spend your time on strategy, not busywork.
+                  </p>
+                </>
+              ) : (
+                <>
+                  <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-[1.1] tracking-tight mb-6">
+                    Automate your social media with{" "}
+                    <span className="text-gradient">AI-driven content</span>
+                  </h1>
+                  <p className="text-lg text-gray-400 leading-relaxed mb-10 max-w-xl">
+                    Generate, schedule, and publish high-converting posts for every client
+                    — from one smart dashboard.
+                  </p>
+                </>
+              )}
 
               {/* Feature Cards */}
               <div className="grid sm:grid-cols-3 gap-4 mb-10">
