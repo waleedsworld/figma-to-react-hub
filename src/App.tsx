@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -6,27 +7,38 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/AppSidebar";
 
-// Admin Pages
-import Index from "./pages/Index";
-import Posts from "./pages/Posts";
-import CreateBusiness from "./pages/CreateBusiness";
-import Clients from "./pages/Clients";
-import Topics from "./pages/Topics";
-import Analytics from "./pages/Analytics";
-import Calendar from "./pages/Calendar";
-import NotFound from "./pages/NotFound";
+// Admin Pages — code-split so each route ships only when visited.
+const Index = lazy(() => import("./pages/Index"));
+const Posts = lazy(() => import("./pages/Posts"));
+const CreateBusiness = lazy(() => import("./pages/CreateBusiness"));
+const Clients = lazy(() => import("./pages/Clients"));
+const Topics = lazy(() => import("./pages/Topics"));
+const Analytics = lazy(() => import("./pages/Analytics"));
+const Calendar = lazy(() => import("./pages/Calendar"));
+const NotFound = lazy(() => import("./pages/NotFound"));
 
 // Client Pages
-import ClientLogin from "./pages/client/ClientLogin";
-import ClientDashboard from "./pages/client/ClientDashboard";
-import ClientPosts from "./pages/client/ClientPosts";
-import ClientAnalytics from "./pages/client/ClientAnalytics";
-import ClientImages from "./pages/client/ClientImages";
-import ClientProfile from "./pages/client/ClientProfile";
-import ClientSettings from "./pages/client/ClientSettings";
+const ClientLogin = lazy(() => import("./pages/client/ClientLogin"));
+const ClientDashboard = lazy(() => import("./pages/client/ClientDashboard"));
+const ClientPosts = lazy(() => import("./pages/client/ClientPosts"));
+const ClientAnalytics = lazy(() => import("./pages/client/ClientAnalytics"));
+const ClientImages = lazy(() => import("./pages/client/ClientImages"));
+const ClientProfile = lazy(() => import("./pages/client/ClientProfile"));
+const ClientSettings = lazy(() => import("./pages/client/ClientSettings"));
 import { ClientLayout } from "./components/client/ClientLayout";
 
 const queryClient = new QueryClient();
+
+// Lightweight fallback shown while a route chunk loads.
+const RouteFallback = () => (
+  <div className="flex min-h-screen w-full items-center justify-center">
+    <div
+      className="h-8 w-8 animate-spin rounded-full border-2 border-muted border-t-primary"
+      role="status"
+      aria-label="Loading"
+    />
+  </div>
+);
 
 // Admin Layout Component
 const AdminLayout = ({ children }: { children: React.ReactNode }) => (
@@ -49,6 +61,7 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
+        <Suspense fallback={<RouteFallback />}>
         <Routes>
           {/* Client Routes (Root) */}
           <Route path="/" element={<ClientLogin />} />
@@ -138,6 +151,7 @@ const App = () => (
           {/* Catch-all */}
           <Route path="*" element={<NotFound />} />
         </Routes>
+        </Suspense>
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>
