@@ -144,8 +144,8 @@ export default function Clients() {
             >
               <button
                 onClick={(e) => handleRemove(e, client)}
-                className="absolute top-3 right-3 z-10 p-2 rounded-full bg-destructive/10 hover:bg-destructive hover:text-destructive-foreground transition-all duration-200 opacity-0 group-hover:opacity-100"
-                aria-label="Delete client"
+                className="absolute top-3 right-3 z-10 p-2 rounded-full bg-destructive/10 hover:bg-destructive hover:text-destructive-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring transition-all duration-200 opacity-0 group-hover:opacity-100 focus-visible:opacity-100"
+                aria-label={`Delete client ${client.name}`}
               >
                 <Trash2 className="h-4 w-4" />
               </button>

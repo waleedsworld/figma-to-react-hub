@@ -69,6 +69,8 @@ export default function ClientImages() {
           <Button
             variant={viewMode === "grid" ? "default" : "outline"}
             size="icon"
+            aria-label="Grid view"
+            aria-pressed={viewMode === "grid"}
             onClick={() => setViewMode("grid")}
           >
             <Grid3X3 className="h-4 w-4" />
@@ -76,6 +78,8 @@ export default function ClientImages() {
           <Button
             variant={viewMode === "list" ? "default" : "outline"}
             size="icon"
+            aria-label="List view"
+            aria-pressed={viewMode === "list"}
             onClick={() => setViewMode("list")}
           >
             <List className="h-4 w-4" />
@@ -111,7 +115,8 @@ export default function ClientImages() {
                       <Button
                         variant="ghost"
                         size="icon"
-                        className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity bg-black/50 hover:bg-black/70 text-white"
+                        aria-label="Image options"
+                        className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity bg-black/50 hover:bg-black/70 text-white"
                       >
                         <MoreHorizontal className="h-4 w-4" />
                       </Button>
@@ -148,7 +153,7 @@ export default function ClientImages() {
                   </div>
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
-                      <Button variant="ghost" size="icon">
+                      <Button variant="ghost" size="icon" aria-label="Image options">
                         <MoreHorizontal className="h-4 w-4" />
                       </Button>
                     </DropdownMenuTrigger>
