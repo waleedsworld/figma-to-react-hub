@@ -11,6 +11,12 @@ engagement roll in on a clean analytics view. It ships with a polished marketing
   <img src="docs/media/landing-hero.png" alt="Social Media AI Manager landing page" width="820">
 </p>
 
+<p align="center">
+  <img src="assets/demo.gif" alt="Guided tour: landing page, admin dashboard, analytics, and content calendar" width="820">
+  <br>
+  <em>A quick tour — landing &amp; login, the admin dashboard, analytics, and the weekly content calendar.</em>
+</p>
+
 ---
 
 ## ✨ What's inside
