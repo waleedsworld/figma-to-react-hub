@@ -2,6 +2,7 @@ import { Outlet } from "react-router-dom";
 import { ClientNavTabs } from "./ClientNavTabs";
 import { User, LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -19,9 +20,11 @@ export function ClientLayout() {
             <h1 className="text-xl font-display font-semibold text-foreground">
               My Dashboard
             </h1>
+            <div className="flex items-center gap-1">
+            <ThemeToggle />
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="icon" className="rounded-full">
+                <Button variant="ghost" size="icon" className="rounded-full" aria-label="Account menu">
                   <User className="h-5 w-5" />
                 </Button>
               </DropdownMenuTrigger>
@@ -36,6 +39,7 @@ export function ClientLayout() {
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
+            </div>
           </div>
         </div>
         <ClientNavTabs />

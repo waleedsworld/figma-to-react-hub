@@ -215,13 +215,13 @@ const Calendar = () => {
               </span>
             </div>
             <div className="flex items-center gap-2 w-full sm:w-auto justify-end">
-              <Button variant="outline" size="icon" onClick={handlePreviousWeek} className="h-8 w-8 sm:h-10 sm:w-10">
+              <Button variant="outline" size="icon" onClick={handlePreviousWeek} aria-label="Previous week" className="h-8 w-8 sm:h-10 sm:w-10">
                 <ChevronLeft className="h-3 w-3 sm:h-4 sm:w-4" />
               </Button>
               <Button variant="outline" onClick={() => setCurrentWeekStart(startOfWeek(new Date(), { weekStartsOn: 1 }))} className="text-xs sm:text-sm h-8 sm:h-10 px-2 sm:px-4">
                 This week
               </Button>
-              <Button variant="outline" size="icon" onClick={handleNextWeek} className="h-8 w-8 sm:h-10 sm:w-10">
+              <Button variant="outline" size="icon" onClick={handleNextWeek} aria-label="Next week" className="h-8 w-8 sm:h-10 sm:w-10">
                 <ChevronRight className="h-3 w-3 sm:h-4 sm:w-4" />
               </Button>
             </div>
@@ -257,7 +257,7 @@ const Calendar = () => {
                           .map((post) => (
                             <div
                               key={post.id}
-                              className={`${post.color} border rounded p-2 text-xs cursor-pointer hover:shadow-md transition-shadow`}
+                              className={`${post.color} border rounded p-2 text-xs text-slate-900 cursor-pointer hover:shadow-md transition-shadow`}
                               onClick={() => {
                                 toast({
                                   title: post.title,
@@ -267,7 +267,7 @@ const Calendar = () => {
                             >
                               <div className="font-medium">{post.time}</div>
                               <div className="font-semibold truncate">{post.title}</div>
-                              <div className="text-muted-foreground">{post.platform}</div>
+                              <div className="text-slate-600">{post.platform}</div>
                             </div>
                           ))}
                       </div>

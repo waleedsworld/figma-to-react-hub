@@ -6,6 +6,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/AppSidebar";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 // Admin Pages — code-split so each route ships only when visited.
 const Index = lazy(() => import("./pages/Index"));
@@ -46,8 +47,9 @@ const AdminLayout = ({ children }: { children: React.ReactNode }) => (
     <div className="flex min-h-screen w-full">
       <AppSidebar />
       <main className="flex-1 overflow-x-hidden">
-        <header className="sticky top-0 z-10 flex h-12 sm:h-14 items-center border-b bg-background px-3 sm:px-4">
+        <header className="sticky top-0 z-10 flex h-12 sm:h-14 items-center justify-between border-b bg-background px-3 sm:px-4">
           <SidebarTrigger />
+          <ThemeToggle />
         </header>
         {children}
       </main>
