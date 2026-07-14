@@ -1,14 +1,49 @@
+<div align="center">
+
 # Social Media AI Manager 🪄📅
 
-> Generate, schedule, and publish scroll-stopping social posts for **every** client — from one smart dashboard.
+### Generate, schedule, and publish scroll-stopping social posts for **every** client — from one smart dashboard.
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-2ea44f.svg)](LICENSE)
+[![React 18](https://img.shields.io/badge/React-18-149ECA?logo=react&logoColor=white)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Vite](https://img.shields.io/badge/Vite-5-646CFF?logo=vite&logoColor=white)](https://vitejs.dev/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind-3-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](#-contributing)
+
+<br />
+
+<img src="docs/media/landing-hero.png" alt="Social Media AI Manager landing page" width="840">
+
+</div>
+
+---
 
 An AI-powered content studio for agencies and creators. Spin up client workspaces, let AI draft
 captions and reference-image posts, line everything up on a content calendar, and watch the
 engagement roll in on a clean analytics view. It ships with a polished marketing landing page, a
 **client portal**, and a full **admin console** — all in one React app.
 
+## 🎬 Demo
+
+<div align="center">
+
+<img src="assets/demo.gif" alt="Social Media AI Manager walkthrough" width="840">
+
+<sub><em>Placeholder — drop a screen recording at <code>assets/demo.gif</code> to bring this to life.<br />
+The stills below are the real thing in the meantime.</em></sub>
+
+</div>
+
 <p align="center">
-  <img src="docs/media/landing-hero.png" alt="Social Media AI Manager landing page" width="820">
+  <img src="docs/media/admin-dashboard.png" alt="Admin dashboard" width="410">
+  <img src="docs/media/client-dashboard.png" alt="Client dashboard" width="410">
+</p>
+
+<p align="center">
+  <img src="docs/media/landing-mobile.png" alt="Mobile landing page" width="230">
+  &nbsp;&nbsp;
+  <img src="docs/media/admin-analytics.png" alt="Analytics view" width="560">
 </p>
 
 ---
@@ -25,17 +60,6 @@ engagement roll in on a clean analytics view. It ships with a polished marketing
   console for the agency.
 - **Accessible & responsive** — keyboard-friendly forms, labelled controls, and a layout that behaves
   from a 390px phone up to a widescreen monitor.
-
-<p align="center">
-  <img src="docs/media/admin-dashboard.png" alt="Admin dashboard" width="410">
-  <img src="docs/media/client-dashboard.png" alt="Client dashboard" width="410">
-</p>
-
-<p align="center">
-  <img src="docs/media/landing-mobile.png" alt="Mobile landing page" width="230">
-  &nbsp;&nbsp;
-  <img src="docs/media/admin-analytics.png" alt="Analytics view" width="560">
-</p>
 
 ---
 
@@ -124,6 +148,30 @@ Vite will print a local URL (default **http://localhost:8080**). Open it and you
 
 ---
 
+## 🏗️ Architecture
+
+A single-page React app split cleanly into a public marketing surface, a client portal, and an admin
+console — all sharing one design system and one thin API layer.
+
+```
+src/
+├── pages/            # Route-level screens
+│   ├── Index.tsx         # Marketing landing + login
+│   ├── client/           # Client portal (dashboard, posts, analytics, …)
+│   └── admin/            # Agency console (posts, clients, topics, calendar…)
+├── components/       # Feature components (calendar, charts) + ui/ (shadcn primitives)
+├── lib/
+│   └── api.ts            # apiFetch / apiUpload / apiJson — the only place that reads VITE_BASE_URL
+├── hooks/            # Reusable React hooks
+└── main.tsx          # App bootstrap: router + TanStack Query provider
+```
+
+**How data flows:** components call [TanStack Query](https://tanstack.com/query) hooks, which in turn
+call the helpers in `src/lib/api.ts`. Every request is prefixed with `VITE_BASE_URL`, so the UI never
+hardcodes a host — swapping environments is a one-line change.
+
+---
+
 ## 📦 Handy scripts
 
 ```sh
@@ -187,4 +235,4 @@ UI, a screenshot in the PR makes review a breeze.
 
 ## 📄 License
 
-Released under the MIT License — do cool things with it.
+Released under the [MIT License](LICENSE) — do cool things with it.
