@@ -132,6 +132,29 @@ npm run build      # production build → dist/
 npm run build:dev  # development-mode build
 npm run preview    # preview the production build locally
 npm run lint       # run ESLint
+npm run test       # run the unit test suite once (Vitest)
+npm run test:watch # run tests in watch mode while developing
+npm run test:coverage # run tests and print a coverage report
+```
+
+---
+
+## 🧪 Tests
+
+Unit and component tests run on [Vitest](https://vitest.dev/) with
+[Testing Library](https://testing-library.com/) in a jsdom environment. Setup lives in
+[`vitest.config.ts`](vitest.config.ts) and [`src/test/setup.ts`](src/test/setup.ts); specs sit next to
+the code they cover as `*.test.ts(x)` files. Current coverage focuses on the pure and reusable
+building blocks:
+
+- `src/lib/utils.ts` — the `cn` class-name merger.
+- `src/lib/api.ts` — the API client (`apiFetch`, `apiUpload`, `apiJson`) with a mocked `fetch`.
+- `src/hooks/use-toast.ts` — the toast reducer.
+- `src/hooks/use-mobile.tsx` — the responsive breakpoint hook.
+- `src/components/DashboardCard.tsx` and `src/components/NavLink.tsx` — rendering and active-state.
+
+```sh
+npm run test
 ```
 
 ---
