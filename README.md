@@ -46,6 +46,12 @@ The stills below are the real thing in the meantime.</em></sub>
   <img src="docs/media/admin-analytics.png" alt="Analytics view" width="560">
 </p>
 
+<p align="center">
+  <img src="assets/demo.gif" alt="Guided tour: landing page, admin dashboard, analytics, and content calendar" width="820">
+  <br>
+  <em>A quick tour — landing &amp; login, the admin dashboard, analytics, and the weekly content calendar.</em>
+</p>
+
 ---
 
 ## ✨ What's inside

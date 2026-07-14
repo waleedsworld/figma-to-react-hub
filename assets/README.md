@@ -1,12 +1,14 @@
-# Media assets
+# Demo assets
 
-Drop a short screen recording here named **`demo.gif`** and it will render in the
-project README's "Demo" section automatically.
+Real captures of the app running locally (`npm run dev`), rendered in a headless
+Chromium at a 1440×900 desktop viewport.
 
-Suggested specs:
+| File | What it shows |
+|------|----------------|
+| `demo.gif` | A short guided tour cycling through the landing/login page, the admin dashboard, the analytics view, and the weekly content calendar. |
+| `admin-dashboard.png` | The agency admin console home (`/admin`) — jumpstart checklist, weekly engagement chart, quick actions, and the content calendar. |
+| `landing.png` | The marketing landing page with the inline client login (`/`). |
 
-- Width ~840px (matches the README layout)
-- 8–15 seconds, showing: landing → login → create a post → calendar → analytics
-- Keep it under ~8 MB so it loads quickly on GitHub
-
-Until then the README falls back to the static screenshots in [`../docs/media`](../docs/media).
+These are captured straight from the running front-end with no backend attached,
+so API-driven lists show their empty states — everything else renders exactly as
+shipped.
