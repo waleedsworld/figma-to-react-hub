@@ -28,10 +28,9 @@ engagement roll in on a clean analytics view. It ships with a polished marketing
 
 <div align="center">
 
-<img src="assets/demo.gif" alt="Social Media AI Manager walkthrough" width="840">
+<img src="assets/demo.gif" alt="Guided tour: landing page, admin dashboard, analytics, and content calendar" width="840">
 
-<sub><em>Placeholder — drop a screen recording at <code>assets/demo.gif</code> to bring this to life.<br />
-The stills below are the real thing in the meantime.</em></sub>
+<sub><em>A quick tour — landing &amp; login, the admin dashboard, analytics, and the weekly content calendar.</em></sub>
 
 </div>
 
@@ -44,12 +43,6 @@ The stills below are the real thing in the meantime.</em></sub>
   <img src="docs/media/landing-mobile.png" alt="Mobile landing page" width="230">
   &nbsp;&nbsp;
   <img src="docs/media/admin-analytics.png" alt="Analytics view" width="560">
-</p>
-
-<p align="center">
-  <img src="assets/demo.gif" alt="Guided tour: landing page, admin dashboard, analytics, and content calendar" width="820">
-  <br>
-  <em>A quick tour — landing &amp; login, the admin dashboard, analytics, and the weekly content calendar.</em>
 </p>
 
 ---
