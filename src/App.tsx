@@ -7,6 +7,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/AppSidebar";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { AbTestProvider } from "@/hooks/use-ab-test";
 
 // Admin Pages — code-split so each route ships only when visited.
 const Index = lazy(() => import("./pages/Index"));
@@ -59,11 +60,12 @@ const AdminLayout = ({ children }: { children: React.ReactNode }) => (
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
-        <Suspense fallback={<RouteFallback />}>
+    <AbTestProvider>
+      <TooltipProvider>
+        <Toaster />
+        <Sonner />
+        <BrowserRouter>
+          <Suspense fallback={<RouteFallback />}>
         <Routes>
           {/* Client Routes (Root) */}
           <Route path="/" element={<ClientLogin />} />
@@ -153,9 +155,10 @@ const App = () => (
           {/* Catch-all */}
           <Route path="*" element={<NotFound />} />
         </Routes>
-        </Suspense>
-      </BrowserRouter>
-    </TooltipProvider>
+          </Suspense>
+        </BrowserRouter>
+      </TooltipProvider>
+    </AbTestProvider>
   </QueryClientProvider>
 );
 
